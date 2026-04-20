@@ -1,0 +1,14 @@
+const express = require('express');
+const router = express.Router();
+const RepairRequest = require('../models/RepairRequest');
+const Equipment = require('../models/Equipment');
+const Budget = require('../models/Budget');
+const Transaction = require('../models/Transaction');
+const { authMiddleware, roleMiddleware } = require('./users');
+
+// Получить все запросы на ремонт
+router.get('/', authMiddleware, async (req, res) => {
+});
+
+// Создать запрос на ремонт с оценкой стоимости (для техника)
+router.post('/with-estimate', authMiddleware, roleMiddleware('technician'), async (req, res) => {
